@@ -1,46 +1,11 @@
 import { AvaliacaoCard } from '../components/AvaliacaoCard';
 import { Card } from '../components/Card';
+import { useCardapio } from '../hooks/useCardapio';
 import './Home.css'
 
 export function Home() {
-  const pratos = [
-    {
-      id: 1,
-      titulo: "Hambúrguer Artesanal",
-      descricao: "Pão brioche, blend 180g, queijo cheddar e bacon.",
-      preco: "32,90",
-      imagem: "https://via.placeholder.com/320x200"
-    },
-    {
-      id: 2,
-      titulo: "Pizza Margherita",
-      descricao: "Molho de tomate pelati, mussarela de búfala e manjericão.",
-      preco: "45,00",
-      imagem: "https://via.placeholder.com/320x200"
-    },
-    {
-      id: 3,
-      titulo: "Hambúrguer Artesanal",
-      descricao: "Pão brioche, blend 180g, queijo cheddar e bacon.",
-      preco: "32,90",
-      imagem: "https://via.placeholder.com/320x200"
-    },
-    {
-      id: 3,
-      titulo: "Pizza Margherita",
-      descricao: "Molho de tomate pelati, mussarela de búfala e manjericão.",
-      preco: "45,00",
-      imagem: "https://via.placeholder.com/320x200"
-    },
-
-    {
-      id: 4,
-      titulo: "Hambúrguer Artesanal",
-      descricao: "Pão brioche, blend 180g, queijo cheddar e bacon.",
-      preco: "32,90",
-      imagem: "https://via.placeholder.com/320x200"
-    },
-  ];
+  const { itens, erro } = useCardapio()
+  const destaques = itens.filter((i) => i.destaque)
 
     const avaliacoes = [
     {
@@ -68,7 +33,7 @@ export function Home() {
       avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&q=80"
     },
     {
-      id: 3,
+      id: 4,
       estrelas: 5,
       comentario: "Atendimento atencioso e porções muito bem servidas. Dá para sentir o cuidado em cada ingrediente.",
       nome: "Mariana Costa",
@@ -92,7 +57,7 @@ export function Home() {
             italiana com entrega rápida e impecável.
           </p>
           <button className='home-banner-btn'>
-            <i class="fa-solid fa-utensils"></i> Explorar Cardápio
+            <i className="fa-solid fa-utensils"></i> Explorar Cardápio
           </button>
         </div>
 
@@ -103,8 +68,9 @@ export function Home() {
 
       <section className='Card-title'>
         <h1>Pratos em Destaque</h1>
+        {erro && <p>{erro}</p>}
         <article className="card-container">
-          {pratos.map((prato) => (
+          {destaques.map((prato) => (
             <Card key={prato.id} prato={prato} />
           ))}
         </article>

@@ -16,12 +16,12 @@ export function CartProvider({ children }) {
             if (existente) {
                 return atual.map((linha) =>
                     linha.linhaId === item.linhaId
-                        ? { ...linha, quantidade: linha.quantidade + 1 }
+                        ? { ...linha, quantidade: linha.quantidade + item.quantidade }
                         : linha
                 );
             }
 
-            return [...atual, { ...item, quantidade: 1 }];
+            return [...atual, item]
         });
     };
 
@@ -57,7 +57,7 @@ export function CartProvider({ children }) {
     );
 
     return (
-        <CartContext.Provider value={{ carrinho, adicionar, remover, alterarQuantidade, limpar, total, quantidadeTotal }}>
+        <CartContext.Provider value={{ carrinho, remover, adicionar, alterarQuantidade, limpar, total, quantidadeTotal }}>
             {children}
         </CartContext.Provider>
     );

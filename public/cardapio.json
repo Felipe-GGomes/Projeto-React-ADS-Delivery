@@ -1,0 +1,98 @@
+[
+  {
+    "id": 1,
+    "nome": "Hambúrguer Artesanal",
+    "descricao": "Pão brioche, blend 180g, cheddar e bacon.",
+    "precoBase": 32.9,
+    "categoria": "Hambúrgueres",
+    "imagem": "https://via.placeholder.com/320x200",
+    "destaque": true,
+    "desconto": 10,
+    "ingredientes": ["Pão brioche", "Blend 180g", "Cheddar", "Bacon"],
+    "tamanhos": [
+      { "nome": "Individual", "porcao": "350g", "acrescimo": 0 },
+      { "nome": "Para Dois", "porcao": "650g", "acrescimo": 25 }
+    ],
+    "adicionais": [
+      { "nome": "Bacon extra", "preco": 4 },
+      { "nome": "Queijo extra", "preco": 3 }
+    ],
+    "observacao": ""
+  },
+  {
+    "id": 2,
+    "nome": "Duplo Smash Caramelizado",
+    "descricao": "Pão australiano, dois burgers smash 90g, queijo prato e cebola caramelizada.",
+    "precoBase": 35.5,
+    "categoria": "Hambúrgueres",
+    "imagem": "https://via.placeholder.com/320x200",
+    "destaque": false,
+    "desconto": 0,
+    "ingredientes": ["Pão australiano", "2x Smash 90g", "Queijo prato", "Cebola caramelizada", "Maionese da casa"],
+    "tamanhos": [
+      { "nome": "Individual", "porcao": "380g", "acrescimo": 0 },
+      { "nome": "Para Dois", "porcao": "720g", "acrescimo": 28 }
+    ],
+    "adicionais": [
+      { "nome": "Hambúrguer smash extra", "preco": 7 },
+      { "nome": "Cebola caramelizada extra", "preco": 3.5 }
+    ]
+  },
+  {
+    "id": 3,
+    "nome": "Crispy Chicken Especial",
+    "descricao": "Pão brioche, filé de frango empanado crocante, alface americana e molho ranch.",
+    "precoBase": 28.9,
+    "categoria": "Hambúrgueres",
+    "imagem": "https://via.placeholder.com/320x200",
+    "destaque": true,
+    "desconto": 15,
+    "ingredientes": ["Pão brioche", "Sobrecoxa empanada 160g", "Alface americana", "Tomate", "Molho ranch"],
+    "tamanhos": [
+      { "nome": "Individual", "porcao": "330g", "acrescimo": 0 },
+      { "nome": "Para Dois", "porcao": "620g", "acrescimo": 22 }
+    ],
+    "adicionais": [
+      { "nome": "Bacon extra", "preco": 4 },
+      { "nome": "Molho ranch extra", "preco": 2.5 }
+    ]
+  },
+  {
+    "id": 4,
+    "nome": "Batata Rústica Suprema",
+    "descricao": "Batatas rústicas temperadas com páprica, cobertura de cheddar cremoso e bacon crocante.",
+    "precoBase": 24.0,
+    "categoria": "Porções",
+    "imagem": "https://via.placeholder.com/320x200",
+    "destaque": true,
+    "desconto": 0,
+    "ingredientes": ["Batata rústica", "Cheddar cremoso", "Bacon em cubos", "Páprica defumada", "Cebolinha"],
+    "tamanhos": [
+      { "nome": "Meia Porção", "porcao": "300g", "acrescimo": 0 },
+      { "nome": "Porção Inteira", "porcao": "600g", "acrescimo": 14 }
+    ],
+    "adicionais": [
+      { "nome": "Cheddar extra", "preco": 4.5 },
+      { "nome": "Maionese verde", "preco": 3 }
+    ]
+  },
+  {
+    "id": 5,
+    "nome": "Anéis de Cebola Artesanais",
+    "descricao": "Cebolas empanadas na farinha panko, super crocantes por fora e macias por dentro.",
+    "precoBase": 21.5,
+    "categoria": "Porções",
+    "imagem": "https://via.placeholder.com/320x200",
+    "destaque": false,
+    "desconto": 5,
+    "ingredientes": ["Cebola", "Farinha panko", "Temperos da casa", "Molho barbecue"],
+    "tamanhos": [
+      { "nome": "Meia Porção", "porcao": "250g", "acrescimo": 0 },
+      { "nome": "Porção Inteira", "porcao": "500g", "acrescimo": 12 }
+    ],
+    "adicionais": [
+      { "nome": "Molho barbecue extra", "preco": 2.5 },
+      { "nome": "Queijo parmesão ralado", "preco": 3.5 }
+    ]
+  }
+]
