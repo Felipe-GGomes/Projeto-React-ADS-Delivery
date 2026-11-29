@@ -207,13 +207,6 @@ O campo `status: "Recebido"` é gravado mas hoje ninguém o lê, porque a etapa 
 7. Acompanhamento → lê "pedidos" e calcula a etapa pelo tempo, com setTimeout
 ```
 
-## 6. Como mostrar isso na apresentação
-
-No navegador, abra **F12**, aba **Application**, e em **Local Storage** selecione `localhost`. Você verá `carrinho` e `pedidos`. Adicione um prato e veja `carrinho` mudar. Confirme um pedido e veja `carrinho` esvaziar e `pedidos` ganhar uma entrada. É uma forma rápida de provar que a persistência funciona.
-
-Se quiser, eu transformo isso em um documento para você levar para a apresentação.
-
-
 
 
 
