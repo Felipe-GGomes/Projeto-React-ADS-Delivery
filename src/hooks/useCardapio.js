@@ -7,13 +7,13 @@ export function useCardapio () {
 
     useEffect(() => {
         fetch('/cardapio.json')
-        .then((res) => {
-            if(!res.ok) throw new Error('Falha ao carregar o cardápio!')
-            return res.json()
-        })
-        .then(setItens)
-        .catch((e) => setErro(e.message))
-        .finally(() => setCarregando(false))
+            .then((res) => {
+                if(!res.ok) throw new Error('Falha ao carregar o cardápio!')
+                return res.json()
+            })
+            .then(setItens)
+            .catch((e) => setErro(e.message))
+            .finally(() => setCarregando(false))
     }, [])
 
     return { itens, carregando, erro }

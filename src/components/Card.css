@@ -80,3 +80,35 @@
     display: flex;
     align-items: center;
 }
+
+
+.card-container {
+    flex-wrap: wrap; 
+    gap: 24px;
+    justify-content: center;
+}
+
+.card-container .card {
+    flex: 1 1 260px; 
+}
+
+.card-img-top {
+    width: 100%;
+    height: 200px;
+}
+
+@media (max-width: 480px) {
+    .card-container {
+        padding: 16px 12px;
+        gap: 16px;
+    }
+
+    .card-container .card {
+        flex-basis: 100%;
+        max-width: 100%;
+    }
+
+    .card-bottom .preco-atual {
+        font-size: 20px;
+    }
+}

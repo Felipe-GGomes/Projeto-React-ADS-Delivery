@@ -5,6 +5,8 @@ import { useCart } from '../hooks/useCart'
 import { formatarPreco } from '../utils/formatadores'
 import { calcularPrecoUnitario } from '../utils/precos'
 import { QuantidadeInput } from '../components/QuantidadeInput'
+import { Link } from 'react-router-dom';
+
 import './ItemPage.css'
 
 export function ItemPage(){
@@ -19,15 +21,12 @@ export function ItemPage(){
     const [quantidade, setQuantidade] = useState(1)
 
 
-
-
     const item = itens.find((i) => i.id === Number(id))
 
     if (carregando) return <p className="item-aviso">Carregando...</p>
     if (!item) return <p className="item-aviso">Prato não encontrado.</p>
 
     const tamanhoAtual = tamanho ?? item.tamanhos[0]
-
 
 
     const precoUnitario = calcularPrecoUnitario(item, tamanhoAtual, adicionaisSelecionados) 
@@ -54,16 +53,17 @@ export function ItemPage(){
         const linhaId = `${item.id}-${tamanhoAtual.nome}-${nomesAdicionais}-${observacao.trim()}`
 
         adicionar({
-        linhaId,
-        itemId: item.id,
-        nome: item.nome,
-        imagem: item.imagem,
-        tamanho: tamanhoAtual.nome,
-        adicionais: adicionaisSelecionados,
-        observacao: observacao.trim(),
-        precoUnitario,
-        quantidade,
+            linhaId,
+            itemId: item.id,
+            nome: item.nome,
+            imagem: item.imagem,
+            tamanho: tamanhoAtual.nome,
+            adicionais: adicionaisSelecionados,
+            observacao: observacao.trim(),
+            precoUnitario,
+            quantidade,
         })
+
         navigate('/carrinho')
     }
 
@@ -150,9 +150,10 @@ export function ItemPage(){
                 <strong>{formatarPreco(precoTotal)}</strong>
             </div>
 
-            <button type='button' className='item-btn-add' onClick={handleAdicionar}>
+            <Link to="/carrinho" className='item-btn-add' onClick={handleAdicionar}>
                 Adicionar pedido
-            </button>
+            </Link>
+
             </footer>
         </div>
     )

@@ -1,6 +1,7 @@
 import { AvaliacaoCard } from '../components/AvaliacaoCard';
 import { Card } from '../components/Card';
 import { useCardapio } from '../hooks/useCardapio';
+import { Link } from 'react-router-dom';
 import './Home.css'
 
 export function Home() {
@@ -56,9 +57,9 @@ export function Home() {
             lenha e molhos com redução lenta. O aconchego da alta culinária
             italiana com entrega rápida e impecável.
           </p>
-          <button className='home-banner-btn'>
+          <Link to="/cardapio" className="home-banner-btn">
             <i className="fa-solid fa-utensils"></i> Explorar Cardápio
-          </button>
+          </Link>
         </div>
 
         <img 

@@ -2,8 +2,8 @@ import { Link, useLocation } from "react-router-dom";
 import { formatCurrency } from "../utils/formatCurrency";
 
 export function ResumoPage() {
-    const { state } = useLocation();
-    const pedido = state?.pedido;
+    const { id } = useParams();
+    const pedido = buscarPedido(id);
 
     if (!pedido) {
         return (

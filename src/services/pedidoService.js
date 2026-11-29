@@ -13,3 +13,12 @@ export function salvarPedido(pedido) {
     const pedidos = loadPedidos();
     localStorage.setItem(CHAVE_PEDIDOS, JSON.stringify([...pedidos, pedido]));
 }
+
+export function buscarPedido(numero) {
+    return loadPedidos().find((p) => String(p.numero) === String(numero));
+}
+
+export function ultimoPedido() {
+    const pedidos = loadPedidos();
+    return pedidos[pedidos.length - 1];
+}

@@ -1,0 +1,94 @@
+.cardapio {
+    width: 100%;
+    max-width: 1126px;
+    margin: 0 auto;
+    padding: 32px 24px 56px;
+    box-sizing: border-box;
+    text-align: left;  
+}
+
+.cardapio-titulo {
+    margin: 0 0 24px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 40px;
+    font-weight: 700;
+    letter-spacing: -1px;
+    color: var(--textOne);
+}
+
+
+.cardapio-abas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 28px;
+}
+
+.aba {
+    padding: 8px 18px;
+    border: 1px solid #e3d9ce;
+    border-radius: 999px;
+    background: #fff;
+    color: var(--textOne);
+    font: 600 14px 'Plus Jakarta Sans', sans-serif;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.aba:hover {
+    border-color: var(--textTwo);
+}
+
+.aba:focus-visible {
+    outline: 3px solid var(--textTwo);
+    outline-offset: 2px;
+}
+
+.aba-ativa {
+    background: var(--textTwo);
+    border-color: var(--textTwo);
+    color: #fff;
+}
+
+
+.cardapio-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+}
+
+.cardapio-grid .card {
+    width: 100%;
+    max-width: none;
+    height: 100%;                  
+    overflow: hidden;
+    border: 1px solid #eee3d8;
+    border-radius: 12px;
+}
+
+.cardapio-grid .card-img-top {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.cardapio-vazio {
+    padding: 40px 0;
+    color: var(--textOne);
+    font-size: 16px;
+}
+
+@media (max-width: 1024px) {
+    .cardapio-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 768px) {
+    .cardapio { padding: 24px 16px 40px; }
+    .cardapio-titulo { font-size: 30px; }
+    .cardapio-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+}
+
+@media (max-width: 480px) {
+    .cardapio-grid { grid-template-columns: 1fr; }
+    .aba { white-space: nowrap; }
+}

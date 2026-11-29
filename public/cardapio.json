@@ -94,5 +94,45 @@
       { "nome": "Molho barbecue extra", "preco": 2.5 },
       { "nome": "Queijo parmesão ralado", "preco": 3.5 }
     ]
+  },
+  {
+    "id": 6,
+    "nome": "Burger Defumado Barbecue",
+    "descricao": "Pão brioche, blend 180g selado na chapa, queijo cheddar, bacon defumado e molho barbecue artesanal.",
+    "precoBase": 34.9,
+    "categoria": "Hambúrgueres",
+    "imagem": "https://via.placeholder.com/320x200",
+    "destaque": true,
+    "desconto": 10,
+    "ingredientes": ["Pão brioche", "Blend 180g", "Queijo cheddar", "Bacon defumado", "Molho barbecue"],
+    "tamanhos": [
+      { "nome": "Individual", "porcao": "360g", "acrescimo": 0 },
+      { "nome": "Para Dois", "porcao": "680g", "acrescimo": 26 }
+    ],
+    "adicionais": [
+      { "nome": "Bacon extra", "preco": 4 },
+      { "nome": "Molho barbecue extra", "preco": 2.5 }
+    ],
+    "observacao": ""
+  },
+  {
+    "id": 7,
+    "nome": "Mix Crocante da Casa",
+    "descricao": "Combinação de batatas rústicas, anéis de cebola empanados e molhos especiais para compartilhar.",
+    "precoBase": 27.5,
+    "categoria": "Porções",
+    "imagem": "https://via.placeholder.com/320x200",
+    "destaque": true,
+    "desconto": 5,
+    "ingredientes": ["Batata rústica", "Anéis de cebola", "Páprica defumada", "Maionese verde", "Molho barbecue"],
+    "tamanhos": [
+      { "nome": "Meia Porção", "porcao": "320g", "acrescimo": 0 },
+      { "nome": "Porção Inteira", "porcao": "640g", "acrescimo": 15 }
+    ],
+    "adicionais": [
+      { "nome": "Cheddar cremoso extra", "preco": 4.5 },
+      { "nome": "Maionese verde extra", "preco": 3 }
+    ],
+    "observacao": ""
   }
 ]
