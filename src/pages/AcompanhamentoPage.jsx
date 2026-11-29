@@ -27,7 +27,7 @@ export function AcompanhamentoPage() {
     const { id } = useParams();
     const pedido = id ? buscarPedido(id) : ultimoPedido();
     const etapa = useAcompanhamento(pedido?.numero, ETAPAS.length, INTERVALO);
-    
+
     if (!pedido) {
         return (
             <main className="acompanhamento">
@@ -87,6 +87,30 @@ export function AcompanhamentoPage() {
                 <p className="acomp-total">Total: <strong>{formatCurrency(pedido.total)}</strong></p>
                 <Link to="/" className="acomp-voltar">Voltar ao início</Link>
             </aside>
+            
+            <section className="cart-pedido">
+                <h2>Itens do pedido</h2>
+                    <ul className="cart-list">
+                        {pedido.itens.map((linha) => (
+                            <li key={linha.linhaId} className="cart-item">
+                                <img className="cart-item-img" src={linha.imagem} alt={linha.nome} />
+
+                                <div className="cart-item-info">
+                                    <h3>{linha.quantidade}x {linha.nome}</h3>
+                                    <p>Tamanho: {linha.tamanho}</p>
+                                    {linha.adicionais.length > 0 && (
+                                        <p>Adicionais: {linha.adicionais.map((a) => a.nome).join(", ")}</p>
+                                    )}
+                                    {linha.observacao && <p>Obs.: {linha.observacao}</p>}
+                                </div>
+
+                                <strong className="acomp-item-preco">
+                                    {formatCurrency(linha.precoUnitario * linha.quantidade)}
+                                </strong>
+                            </li>
+                        ))}
+                    </ul>
+             </section>
         </main>
     );
 }
