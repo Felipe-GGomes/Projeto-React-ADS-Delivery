@@ -78,14 +78,13 @@ export function Home() {
     margin-top: 0; 
     padding-top: 32px; 
     display: flow-root;
-}
-
-.home-container{
-    display: flex;
     align-items: center;
     max-width: 1200px;
     margin: 0 auto;
+    background-color: var(--textThree);
 }
+
+
 
 .home-banner {
     width: 100%;
@@ -154,12 +153,9 @@ export function Home() {
     max-width: 600px;
 }
 
-.home-banner div{
-    display: row;
-    align-items: flex-start;
-}
 
 .home-banner-btn {
+    text-decoration: none;
     background-color: var(--textTwo);
     color: white;
     border: none;
@@ -182,4 +178,173 @@ export function Home() {
     font: bold 40px 'Plus Jakarta Sans', sans-serif;
     text-align: start;
     padding-left: 40px;
+}
+/*--------------------------------------*/
+
+
+.home-funcinamento h2 {
+    color: black;
+    font: 700 32px 'Plus Jakarta Sans', sans-serif;
+    margin: 20px 0 24px 40px;
+    text-align: left;
+}
+
+.horario {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 40px;
+}
+
+.horario-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: white;
+    border-radius: 10px;
+    padding: 20px 28px;
+}
+
+.horario-item h3 {
+    color: black;
+    font: 500 16px 'Plus Jakarta Sans', sans-serif;
+    margin: 0;
+}
+
+.horario-finalSemana {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.horario-turno {
+    color: black;
+    font: 700 15px 'Plus Jakarta Sans', sans-serif;
+    margin: 0;
+}
+
+.horario-turno-dois {
+    color: var(--textOne);
+    font: 500 15px 'Plus Jakarta Sans', sans-serif;
+}
+
+.horario-fechado {
+    background-color: #e6dfd5;
+}
+
+.horario-fechado p {
+    color: var(--textOne);
+    font: 600 14px 'Plus Jakarta Sans', sans-serif;
+    margin: 0;
+}
+
+/*---------------------------------------*/
+
+.avaliacoes-section {
+    margin: 0 auto;
+    padding: 64px 32px;
+    text-align: center;
+}
+
+.avaliacoes-tag {
+    color: var(--textTwo);
+    font: 700 12px 'Plus Jakarta Sans', sans-serif;
+    letter-spacing: 1.5px;
+    margin-bottom: 8px;
+}
+
+.avaliacoes-section h2 {
+    color: #1a1a1a;
+    font: 700 34px 'Plus Jakarta Sans', sans-serif;
+    margin: 0 0 40px 0;
+}
+
+.avaliacoes-grid {
+    display: flex;
+    gap: 24px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+
+
+@media (max-width: 1024px) {
+    .home-banner {
+        gap: 28px;
+        padding: 40px 24px;
+    }
+
+    .home-banner h1 { font-size: 38px; }
+    .home-banner h2 { font-size: 38px; }
+    .home-banner img { height: 380px; }
+}
+
+@media (max-width: 768px) {
+    .home-banner {
+        flex-direction: column;
+        padding: 32px 20px;
+    }
+
+    .home-banner-content {
+        align-items: center;
+        text-align: center;
+    }
+
+    .home-banner img {
+        max-width: 100%;
+        height: 280px;
+    }
+
+    .home-banner p {
+        font-size: 16px;
+    }
+
+    .Card-title h1 {
+        font-size: 30px;
+        padding-left: 16px;
+    }
+
+    .home-funcinamento h2 {
+        font-size: 26px;
+        margin: 16px 0 16px 16px;
+    }
+
+    .horario {
+        margin: 16px;
+    }
+
+    .avaliacoes-section {
+         padding: 40px 16px; 
+        }
+
+    .avaliacoes-section h2 {
+         font-size: 26px;
+         margin-bottom: 28px; 
+        }
+}
+
+@media (max-width: 576px) {
+    .horario-item {
+        flex-direction: column; 
+        align-items: flex-start;
+        gap: 6px;
+        padding: 16px 18px;
+    }
+
+    .horario-finalSemana {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+    }
+}
+
+@media (max-width: 480px) {
+    .home-banner h1 { font-size: 30px; }
+    .home-banner h2 { font-size: 28px; }
+    .home-banner img { height: 220px; }
+
+    .home-banner-btn {
+        width: 100%;
+        justify-content: center;
+    }
 }

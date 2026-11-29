@@ -66,7 +66,7 @@ export function CheckoutForm() {
         };
 
         salvarPedido(pedido);
-        navigate("/resumo", { state: { pedido } });
+        navigate(`/resumo/${pedido.numero}`)
         limpar();
     };
 

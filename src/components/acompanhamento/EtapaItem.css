@@ -1,0 +1,78 @@
+.etapa-item {
+    position: relative;
+    display: flex;
+    gap: 16px;
+    padding-bottom: 26px;
+}
+
+
+.etapa-icone {
+    flex: 0 0 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #f0ebe4;
+    color: var(--textOne);
+}
+
+.concluido .etapa-icone { 
+    background: #2e7d32; color: #fff;
+}
+.em-andamento .etapa-icone { 
+    background: var(--textTwo); color: #fff; 
+}
+
+.etapa-conteudo {
+    flex: 1;
+    padding: 4px 12px;
+    border-radius: 12px;
+}
+
+.em-andamento .etapa-conteudo {
+    background: #f7f1ea;
+    padding: 10px 14px;
+}
+
+.etapa-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.etapa-topo h3 {
+    margin: 0;
+    font: 700 16px 'Plus Jakarta Sans', sans-serif;
+    color: var(--textTwo);
+}
+
+.etapa-conteudo p {
+    margin: 2px 0 0;
+    font-size: 13px;
+    color: var(--textOne);
+}
+
+.etapa-estado {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--textOne);
+    white-space: nowrap;
+}
+
+.etapa-agora {
+    margin-left: 8px;
+    padding: 2px 8px;
+    border-radius: 20px;
+    background: var(--textTwo);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.aguardando h3 { color: #9c8f86; }
+
+@media (max-width: 576px) {
+    .etapa-topo { flex-direction: column; align-items: flex-start; gap: 2px; }
+}

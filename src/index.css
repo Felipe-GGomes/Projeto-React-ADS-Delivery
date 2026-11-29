@@ -114,6 +114,16 @@ code {
   background: var(--code-bg);
 }
 
+img {
+    max-width: 100%;
+}
+
+
+@media (max-width: 480px) {
+    h1 { font-size: 28px; margin: 16px 0; }
+    h2 { font-size: 18px; }
+}
+
 
 * {
   margin: 0;
@@ -127,3 +137,4 @@ html, body, #root {
   margin: 0;
   padding: 0;
 }
+

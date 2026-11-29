@@ -1,0 +1,87 @@
+.acompanhamento {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 24px;
+    align-items: start;
+    max-width: 1126px;
+    margin: 120px auto 72px; 
+    padding: 0 24px;
+    box-sizing: border-box;
+    text-align: left;
+}
+
+.acomp-card {
+    padding: 28px;
+    background: #fff;
+    border-radius: 18px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.07);
+}
+
+.acomp-status h1 {
+    margin: 0 0 4px;
+    font: 700 24px 'Plus Jakarta Sans', sans-serif;
+    letter-spacing: 0;
+    color: var(--textOne);
+}
+
+.acomp-status h1 i { color: var(--textTwo); margin-right: 8px; }
+
+.acomp-numero {
+    margin: 0 0 24px;
+    color: var(--textOne);
+    font-size: 14px;
+}
+
+.etapas { list-style: none; margin: 0; padding: 0; }
+
+.acomp-destino h2 {
+    margin: 0 0 20px;
+    font: 700 18px 'Plus Jakarta Sans', sans-serif;
+    color: var(--textOne);
+}
+
+.acomp-info {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 22px;
+}
+
+.acomp-info > i {
+    margin-top: 3px;
+    color: var(--textTwo);
+    font-size: 18px;
+}
+
+.acomp-info address,
+.acomp-info p {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    font-style: normal;
+    color: var(--textOne);
+    font-size: 14px;
+}
+
+.acomp-info strong { color: black; font-size: 15px; }
+
+.acomp-total { margin: 8px 0 16px; color: var(--textOne); }
+.acomp-total strong { color: black; font-size: 20px; }
+
+.acomp-voltar {
+    color: var(--textTwo);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.cart-pedido h2 {
+    color: black;
+}
+
+@media (max-width: 900px) {
+    .acompanhamento {
+        grid-template-columns: 1fr;
+        padding: 0 16px;
+        margin: 20px auto;
+    }
+    .acomp-card { padding: 20px; }
+}

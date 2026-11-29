@@ -1,0 +1,286 @@
+.item-page {
+    display: flex;
+    flex-direction: column;
+    width: calc(100% - 48px);      
+    max-width: 920px; 
+    margin: 56px auto 72px;
+    background-color: white;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+    text-align: left;
+}
+
+.item-aviso {
+    padding: 64px 32px;
+    color: var(--textOne);
+    font: 600 16px 'Plus Jakarta Sans', sans-serif;
+    text-align: center;
+}
+
+
+.item-imagem {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+    background-color: #f0ebe4;
+    background-size: cover;
+    background-position: center;
+    box-sizing: border-box;
+    min-height: 340px;
+    padding: 28px 36px 44px;
+    border-radius: 28px 28px 0 0;
+}
+
+
+.item-imagem h1{
+    font: 800 38px 'Plus Jakarta Sans', sans-serif;
+}
+
+.item-preco {
+    position: relative;
+}
+
+.item-imagem h1 {
+    color: black;
+    font: 800 48px 'Plus Jakarta Sans', sans-serif;
+    margin: 0 0 12px 0;
+    text-align: left;
+}
+
+.item-preco {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    padding: 8px 16px;
+    background-color: white;
+    border-radius: 10px;
+}
+
+.item-preco span {
+    color: var(--textTwo);
+    font: 700 11px 'Plus Jakarta Sans', sans-serif;
+}
+
+.item-preco s {
+    color: #888;
+    font: 500 13px 'Plus Jakarta Sans', sans-serif;
+}
+
+.item-preco strong {
+    color: black;
+    font: 700 24px 'Plus Jakarta Sans', sans-serif;
+}
+
+.item-preco em {
+    padding: 2px 8px;
+    background-color: var(--textTwo);
+    border-radius: 20px;
+    color: white;
+    font: 700 11px 'Plus Jakarta Sans', sans-serif;
+    font-style: normal;
+}
+
+.item-container {
+    flex: 1;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    
+    background-color: white;
+    margin-top: -28px;
+    padding: 28px 36px 32px;
+    border-radius: 28px 28px 0 0;
+    box-sizing: border-box;
+}
+
+.item-body h2 {
+    color: var(--textTwo);
+    font: 700 12px 'Plus Jakarta Sans', sans-serif;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin: 0 0 8px 0;
+}
+
+.item-body ul {
+    padding-left: 20px;
+    margin-bottom: 12px;
+}
+
+.item-body li {
+    color: black;
+    font: 400 16px 'Plus Jakarta Sans', sans-serif;
+}
+
+.item-body p {
+    color: var(--textOne);
+    font: 400 15px 'Plus Jakarta Sans', sans-serif;
+}
+
+
+.item-tamanho, .item-adicional, .item-observacao {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 16px 20px;
+    background-color: #f0ebe4;
+    border-radius: 18px;
+}
+
+.item-tamanho h2, .item-adicional h2 {
+    color: black;
+    font: 700 18px 'Plus Jakarta Sans', sans-serif;
+    margin: 0 0 4px 0;
+}
+
+.opcao {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 20px;
+    background-color: white;
+    border: 2px solid transparent;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: border-color 0.2s;
+}
+
+.opcao input {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    accent-color: var(--textTwo);
+    cursor: pointer;
+}
+
+.opcao-ativa {
+    border-color: var(--textTwo);
+}
+
+.opcao-nome {
+    flex: 1;
+    color: black;
+    font: 600 14px 'Plus Jakarta Sans', sans-serif;
+}
+
+.opcao-preco {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    color: var(--textTwo);
+    font: 700 15px 'Plus Jakarta Sans', sans-serif;
+}
+
+.opcao-preco p {
+    color: var(--textOne);
+    font: 600 11px 'Plus Jakarta Sans', sans-serif;
+}
+
+.item-observacao label {
+    color: black;
+    font: 700 18px 'Plus Jakarta Sans', sans-serif;
+}
+
+.item-observacao textarea {
+    width: 100%;
+    padding: 12px 16px;
+    background-color: white;
+    border: 2px solid transparent;
+    border-radius: 10px;
+    color: black;
+    font: 400 14px 'Plus Jakarta Sans', sans-serif;
+    resize: vertical;
+    box-sizing: border-box;
+}
+
+
+.item-footer {
+    position: sticky;
+    bottom: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 36px;
+    border-radius: 0 0 28px 28px;
+    background-color: white;
+    box-shadow: 0 -4px 14px rgba(0, 0, 0, 0.08);
+    box-sizing: border-box;
+}
+
+.item-footer h2 {
+    color: var(--textOne);
+    font: 600 14px 'Plus Jakarta Sans', sans-serif;
+    margin: 0;
+}
+
+.item-total {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-right: auto;
+}
+
+.item-total h3 {
+    color: var(--textTwo);
+    font: 700 11px 'Plus Jakarta Sans', sans-serif;
+    margin: 0;
+}
+
+.item-total strong {
+    color: black;
+    font: 700 24px 'Plus Jakarta Sans', sans-serif;
+}
+
+.item-btn-add {
+    padding: 14px 28px;
+    background-color: var(--textTwo);
+    border: none;
+    border-radius: 30px;
+    color: white;
+    font: 600 15px 'Plus Jakarta Sans', sans-serif;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+}
+
+.item-tamanho, .item-adicional, .item-observacao {
+    border-radius: 18px; 
+}
+
+.opcao {
+    border-radius: 14px;
+}
+
+@media (max-width: 768px) {
+    .item-page {
+        width: calc(100% - 24px);
+        margin: 20px auto 32px;
+        border-radius: 20px;
+    }
+
+    .item-imagem {
+        min-height: 240px;
+        padding: 20px 16px 36px;
+        border-radius: 20px 20px 0 0;
+    }
+
+    .item-imagem h1 { font-size: 28px; }
+
+    .item-container {
+        margin-top: -20px;
+        padding: 20px 16px;
+        border-radius: 20px 20px 0 0;
+    }
+
+    .item-footer {
+        flex-wrap: wrap;
+        gap: 10px 12px;
+        padding: 12px 16px;
+        border-radius: 0 0 20px 20px;
+    }
+
+    .item-btn-add { width: 100%; }
+}

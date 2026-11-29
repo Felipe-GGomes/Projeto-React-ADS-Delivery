@@ -1,7 +1,15 @@
-.navbar navbar{
+header {
+    position: fixed;              
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar {
     min-height: 90px;
     background-color: var(--textThree);
     box-shadow: 0px 2px 2px rgba(0, 0, 0, 0.038);
+    position: relative;
+    min-height: 90px;
 }
 
 .logo_text{
@@ -26,6 +34,7 @@
 }
 
 .nav-search{
+    position: relative;
     align-items: center;
 }
 
@@ -33,11 +42,13 @@
     padding-left: 50px;
     border-radius: 20px;
     width: 30em;
+    max-width: 100%; 
     border: 1px solid var(--textOne);
 }
 
 .nav-search i{
     color: var(--textOne);
+    top: 50%;
 }
 
 
@@ -52,10 +63,107 @@
     padding-right: 15px;
 }
 
-.navbar{
-    height: 90px;
-    background-color: var(--textThree);
-    box-shadow: 0px 2px 2px rgba(0, 0, 0, 0.038);
+
+.user-info {
+    display: flex;
+    align-items: center;
+}
+
+.cart-link { 
+    position: relative; 
+    display: inline-block; 
+}
+
+.cart-badge {
+    position: absolute; 
+    top: -8px; 
+    right: 4px;
+    min-width: 20px; 
+    height: 20px; 
+    padding: 0 5px;
+    border-radius: 10px; 
+    background: #c0392b; 
+    color: #fff;
+    font-size: 12px; 
+    line-height: 20px; 
+    text-align: center;
+}
+
+
+
+@media (max-width: 1200px) {
+    .nav-search input {
+        width: 18em;
+    }
+
+    .navbar-nav {
+        gap: 1rem;  
+    }
+}
+
+
+@media (max-width: 991.98px) {
+    .navbar-options {
+        position: absolute;    
+        top: 100%;                   
+        left: 0;
+        right: 0;
+        padding: 12px 20px 16px;
+        background-color: var(--textThree);
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
+        text-align: left;
+        max-height: calc(100vh - 70px);
+        overflow-y: auto;
+        z-index: 1000;
+    }
+
+    .navbar-nav {
+        gap: 0;
+        margin-bottom: 12px;
+        text-align: left; 
+    }
+
+    .navbar-nav .nav-link {
+        padding: 10px 0;
+        border-bottom: 1px solid rgba(90, 65, 56, 0.12);
+    }
+
+    .nav-search {
+        width: 100%;
+        margin-bottom: 14px;
+    }
+
+    .nav-search input {
+        width: 100%;
+    }
+
+    .nav-search .form-control {
+        margin-right: 0;
+    }
+
+    .user-info {
+        justify-content: flex-start;
+        gap: 8px;
+    }
+}
+
+@media (max-width: 576px) {
+    .navbar {
+        min-height: 70px;
+    }
+
+    .navbar-logo {
+        padding-left: 4px;
+        gap: 8px;
+    }
+
+    .navbar-logo img {
+        width: 48px;
+    }
+
+    .logo_text {
+        font-size: 1.05em;
+    }
 }
 
 .user-bag-link {
