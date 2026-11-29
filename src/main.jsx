@@ -6,14 +6,17 @@ import App from './App.jsx'
 import { BrowserRouter } from 'react-router-dom'
 import 'bootstrap/dist/js/bootstrap.bundle.min.js'
 import { CartProvider } from './context/CartProvider'
+import { AuthProvider } from './context/AuthProvider'
 
 
 createRoot(document.getElementById('root')).render(
   <BrowserRouter>
     <StrictMode>
-      <CartProvider>
-        <App />
-      </CartProvider>
+      <AuthProvider>
+        <CartProvider>
+          <App />
+        </CartProvider>
+      </AuthProvider>
     </StrictMode>
   </BrowserRouter>
 )

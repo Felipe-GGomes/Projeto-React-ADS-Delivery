@@ -1,4 +1,5 @@
 import './App.css'
+import { Routes, Route } from 'react-router-dom';
 import { Layout } from './components/Layout/Layout'
 import { Home } from './pages/Home'
 import { ItemPage } from './pages/ItemPage'
@@ -19,6 +20,8 @@ function App() {
         <Route path="/resumo/:id" element={<ResumoPage />} />
         <Route path="/pedido/:id/acompanhar" element={<AcompanhamentoPage />} />
         <Route path="/acompanhar" element={<AcompanhamentoPage />} />
+         <Route path="/login" element={<LoginPage />} />
+        <Route path="*" element={<main style={{ padding: 48 }}><h1>Página não encontrada</h1></main>} />
       </Route>
     </Routes>
   )

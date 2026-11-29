@@ -165,3 +165,31 @@ header {
         font-size: 1.05em;
     }
 }
+
+.user-bag-link {
+  position: relative;
+  display: inline-block;
+}
+
+.user-bag-badge {
+  position: absolute;
+  top: -8px;
+  right: 4px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 9px;
+  background: var(--textTwo);
+  color: #fff;
+  font-size: 0.7rem;
+  line-height: 18px;
+  text-align: center;
+}
+
+.user-sair {
+  background: transparent;
+  border: none;
+  color: var(--textOne);
+  font-weight: bold;
+  cursor: pointer;
+}
