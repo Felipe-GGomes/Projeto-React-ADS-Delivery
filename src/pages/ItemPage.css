@@ -267,7 +267,9 @@
         border-radius: 20px 20px 0 0;
     }
 
-    .item-imagem h1 { font-size: 28px; }
+    .item-imagem h1 { 
+        font-size: 28px;
+    }
 
     .item-container {
         margin-top: -20px;
@@ -282,5 +284,7 @@
         border-radius: 0 0 20px 20px;
     }
 
-    .item-btn-add { width: 100%; }
+    .item-btn-add {
+        width: 100%; 
+    }
 }

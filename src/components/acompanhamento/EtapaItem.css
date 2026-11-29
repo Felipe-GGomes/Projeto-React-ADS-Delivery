@@ -5,7 +5,6 @@
     padding-bottom: 26px;
 }
 
-
 .etapa-icone {
     flex: 0 0 40px;
     height: 40px;
@@ -18,10 +17,13 @@
 }
 
 .concluido .etapa-icone { 
-    background: #2e7d32; color: #fff;
+    background: #115814; 
+    color: #fff;
 }
+
 .em-andamento .etapa-icone { 
-    background: var(--textTwo); color: #fff; 
+    background: var(--textTwo); 
+    color: #fff; 
 }
 
 .etapa-conteudo {
@@ -61,18 +63,13 @@
     white-space: nowrap;
 }
 
-.etapa-agora {
-    margin-left: 8px;
-    padding: 2px 8px;
-    border-radius: 20px;
-    background: var(--textTwo);
-    color: #fff;
-    font-size: 11px;
-    font-weight: 700;
+.aguardando h3 { 
+    color: #9c8f86; 
 }
 
-.aguardando h3 { color: #9c8f86; }
-
 @media (max-width: 576px) {
-    .etapa-topo { flex-direction: column; align-items: flex-start; gap: 2px; }
+    .etapa-topo { 
+        flex-direction: column; 
+        align-items: flex-start; 
+        gap: 2px; }
 }

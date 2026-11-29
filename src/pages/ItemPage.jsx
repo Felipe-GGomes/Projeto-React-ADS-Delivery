@@ -70,7 +70,8 @@ export function ItemPage(){
 
     return (
         <div className="item-page">
-            <section className="item-imagem" style={{ backgroundImage: `url(${item.imagem})` }}>
+            <section
+             className="item-imagem" style={{ backgroundImage: `url("${item.imagem}")` }}>
                 <h1>{item.nome}</h1>
                     <div className="item-preco">
                     <span>Preço</span>
