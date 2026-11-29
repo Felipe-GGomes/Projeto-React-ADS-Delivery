@@ -15,6 +15,8 @@
   --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
   --mono: ui-monospace, Consolas, monospace;
 
+  --header-h: 90px;
+
   font: 18px/145% var(--sans);
   letter-spacing: 0.18px;
   color-scheme: light dark;
@@ -32,6 +34,12 @@
   --textOne: #5a4138;
   --textTwo: #a33900;
   --textThree: #FDF9F3;
+}
+
+@media (max-width: 576px) {
+  :root {
+    --header-h: 70px;
+  }
 }
 
 @media (prefers-color-scheme: dark) {

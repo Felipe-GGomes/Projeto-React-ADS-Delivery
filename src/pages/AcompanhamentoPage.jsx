@@ -30,7 +30,7 @@ export function AcompanhamentoPage() {
 
     if (!pedido) {
         return (
-            <main className="acompanhamento">
+            <main className="acompanhamento-nEncontrado">
                 <h1>Pedido não encontrado</h1>
                 <Link to="/">Voltar ao início</Link>
             </main>

@@ -1,6 +1,7 @@
 import { AvaliacaoCard } from '../components/AvaliacaoCard';
 import { Card } from '../components/Card';
 import { useCardapio } from '../hooks/useCardapio';
+import { useAvaliacoes } from '../hooks/useAvaliacoes';
 import { Link } from 'react-router-dom';
 import './Home.css'
 
@@ -8,40 +9,7 @@ export function Home() {
   const { itens, erro } = useCardapio()
   const destaques = itens.filter((i) => i.destaque)
 
-    const avaliacoes = [
-    {
-      id: 1,
-      estrelas: 5,
-      comentario: "Massa fresca impecável e entrega super rápida. Chegou quentinho como se tivesse acabado de sair da cozinha.",
-      nome: "Camila Ferreira",
-      cargo: "Advogada",
-      avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&q=80"
-    },
-    {
-      id: 2,
-      estrelas: 5,
-      comentario: "O hambúrguer artesanal tem um sabor defumado incrível. Virou nosso pedido fixo de sexta-feira!",
-      nome: "Lucas Mendes",
-      cargo: "Arquiteto",
-      avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&q=80"
-    },
-    {
-      id: 3,
-      estrelas: 5,
-      comentario: "O hambúrguer artesanal tem um sabor defumado incrível. Virou nosso pedido fixo de sexta-feira!",
-      nome: "Lucas Mendes",
-      cargo: "Arquiteto",
-      avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&q=80"
-    },
-    {
-      id: 4,
-      estrelas: 5,
-      comentario: "Atendimento atencioso e porções muito bem servidas. Dá para sentir o cuidado em cada ingrediente.",
-      nome: "Mariana Costa",
-      cargo: "Designer",
-      avatar: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150&q=80"
-    }
-  ];
+ const { avaliacao, carregando: carregandoAvaliacoes, erro: erroAvaliacoes } = useAvaliacoes();
 
   return (
     <main>
@@ -106,10 +74,15 @@ export function Home() {
         <span className="avaliacoes-tag">AVALIAÇÕES REAIS</span>
         <h2>O que nossos clientes dizem</h2>
 
+        {carregandoAvaliacoes && <p>Carregando avaliações...</p>}
+        {erroAvaliacoes && <p>{erroAvaliacoes}</p>}
+
         <div className="avaliacoes-grid">
-          {avaliacoes.map((item) => (
-            <AvaliacaoCard key={item.id} avaliacao={item} />
+          {Array.isArray(avaliacao) &&
+            avaliacao.map((item) => (
+              <AvaliacaoCard key={item.id} avaliacao={item} />
           ))}
+
         </div>
       </section>
     </main>

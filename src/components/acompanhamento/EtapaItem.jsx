@@ -20,7 +20,6 @@ export function EtapaItem({ nome, descricao, icone, estado }) {
                 <div className="etapa-topo">
                     <h3>
                         {nome}
-                        {estado === "em-andamento" && <span className="etapa-agora">AGORA</span>}
                     </h3>
                     <span className="etapa-estado">{TEXTO_ESTADO[estado]}</span>
                 </div>

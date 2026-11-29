@@ -35,15 +35,6 @@
     transition: background-color 0.2s, color 0.2s, border-color 0.2s;
 }
 
-.aba:hover {
-    border-color: var(--textTwo);
-}
-
-.aba:focus-visible {
-    outline: 3px solid var(--textTwo);
-    outline-offset: 2px;
-}
-
 .aba-ativa {
     background: var(--textTwo);
     border-color: var(--textTwo);
@@ -61,7 +52,6 @@
     width: 100%;
     max-width: none;
     height: 100%;                  
-    overflow: hidden;
     border: 1px solid #eee3d8;
     border-radius: 12px;
 }
@@ -79,16 +69,27 @@
 }
 
 @media (max-width: 1024px) {
-    .cardapio-grid { grid-template-columns: repeat(3, 1fr); }
+    .cardapio-grid { 
+        grid-template-columns: repeat(3, 1fr); 
+    }
 }
 
 @media (max-width: 768px) {
-    .cardapio { padding: 24px 16px 40px; }
-    .cardapio-titulo { font-size: 30px; }
-    .cardapio-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .cardapio { 
+        padding: 24px 16px 40px; 
+    }
+    .cardapio-titulo { 
+        font-size: 30px; 
+    }
+    .cardapio-grid { 
+        grid-template-columns: repeat(2, 1fr); 
+        gap: 16px; 
+    }
 }
 
 @media (max-width: 480px) {
-    .cardapio-grid { grid-template-columns: 1fr; }
-    .aba { white-space: nowrap; }
+    .cardapio-grid { 
+        grid-template-columns: 1fr; 
+    }
+
 }

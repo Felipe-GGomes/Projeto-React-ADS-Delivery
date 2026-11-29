@@ -9,9 +9,9 @@ export function Cardapio() {
     const [categoria, setCategoria] = useState('Todos')
     const [param] = useSearchParams()
 
-    const termoBusca = (param.get('busca') ?? '').toLowerCase() //defini no header
+    const termoBusca = (param.get('busca') ?? '').toLowerCase()
 
-    const categorias = ['Todos', ...new Set(itens.map((i) => i.categoria))] // extrai a categoria de cada item
+    const categorias = ['Todos', ...new Set(itens.map((i) => i.categoria))]
     const filtrados = itens.filter(
         (i) =>(categoria === 'Todos' || i.categoria === categoria) &&
             i.nome.toLowerCase().includes(termoBusca)
@@ -30,7 +30,7 @@ export function Cardapio() {
                         <button
                             key={tipo}
                             type="button"
-                            aria-pressed={tipo === categoria}  //informa qual esta selecionado
+                            aria-pressed={tipo === categoria}
                             className={tipo === categoria ? 'aba aba-ativa' : 'aba'}
                             onClick={() => setCategoria(tipo)}>
                             {tipo}

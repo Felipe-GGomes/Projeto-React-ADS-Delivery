@@ -10,6 +10,10 @@
     text-align: left;
 }
 
+.acompanhamento-nEncontrado h1{
+    color:  black;
+}
+
 .acomp-card {
     padding: 28px;
     background: #fff;
@@ -24,7 +28,9 @@
     color: var(--textOne);
 }
 
-.acomp-status h1 i { color: var(--textTwo); margin-right: 8px; }
+.acomp-status h1 i { 
+    color: var(--textTwo); margin-right: 8px; 
+}
 
 .acomp-numero {
     margin: 0 0 24px;
@@ -32,7 +38,11 @@
     font-size: 14px;
 }
 
-.etapas { list-style: none; margin: 0; padding: 0; }
+.etapas { 
+    list-style: 
+    none; margin: 0; 
+    padding: 0; 
+}
 
 .acomp-destino h2 {
     margin: 0 0 20px;
@@ -52,8 +62,7 @@
     font-size: 18px;
 }
 
-.acomp-info address,
-.acomp-info p {
+.acomp-info address, .acomp-info p {
     display: flex;
     flex-direction: column;
     margin: 0;
@@ -62,10 +71,19 @@
     font-size: 14px;
 }
 
-.acomp-info strong { color: black; font-size: 15px; }
+.acomp-info strong { 
+    color: black; 
+    font-size: 15px; 
+}
 
-.acomp-total { margin: 8px 0 16px; color: var(--textOne); }
-.acomp-total strong { color: black; font-size: 20px; }
+.acomp-total { 
+    margin: 8px 0 16px; 
+    color: var(--textOne); 
+}
+.acomp-total strong { 
+    color: black; 
+    font-size: 20px; 
+}
 
 .acomp-voltar {
     color: var(--textTwo);

@@ -3,11 +3,11 @@ import { Routes, Route } from 'react-router-dom';
 import { Layout } from './components/Layout/Layout'
 import { Home } from './pages/Home'
 import { ItemPage } from './pages/ItemPage'
-import { Routes, Route } from 'react-router-dom';
 import { CartPage } from './pages/CartPage';
 import { ResumoPage } from './pages/ResumoPage';
 import { Cardapio } from './pages/Cardapio';
 import { AcompanhamentoPage } from './pages/AcompanhamentoPage';
+import { LoginPage } from './pages/LoginPage';
 
 function App() {
   return (
