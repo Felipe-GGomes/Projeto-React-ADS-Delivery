@@ -112,3 +112,25 @@
         font-size: 20px;
     }
 }
+
+.card {
+    position: relative;
+}
+
+.card-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 1;
+    background: #c0392b;
+    color: #fff;
+    font-weight: bold;
+    font-size: 0.9rem;
+    padding: 4px 10px;
+    border-radius: 20px;
+}
+
+.preco-antigo {
+    text-decoration: line-through;
+    color: #999;
+}

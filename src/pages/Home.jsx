@@ -8,8 +8,9 @@ import './Home.css'
 export function Home() {
   const { itens, erro } = useCardapio()
   const destaques = itens.filter((i) => i.destaque)
+  const promocoes = itens.filter((i) => (i.desconto ?? 0) > 0)
 
- const { avaliacao, carregando: carregandoAvaliacoes, erro: erroAvaliacoes } = useAvaliacoes();
+  const { avaliacao, carregando: carregandoAvaliacoes, erro: erroAvaliacoes } = useAvaliacoes();
 
   return (
     <main>
@@ -30,8 +31,8 @@ export function Home() {
           </Link>
         </div>
 
-        <img 
-          src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1170&q=80" 
+        <img
+          src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1170&q=80"
           alt="Imagem de comida" />
       </section>
 
@@ -44,6 +45,17 @@ export function Home() {
           ))}
         </article>
       </section>
+
+      {promocoes.length > 0 && (
+        <section className='Card-title promocoes'>
+          <h1><i className="fa-solid fa-fire"></i> Promoções da Semana</h1>
+          <article className="card-container">
+            {promocoes.map((prato) => (
+              <Card key={prato.id} prato={prato} promocao />
+            ))}
+          </article>
+        </section>
+      )}
 
       <section className='home-funcinamento'>
         <h2>Horário de Funcionamento</h2>
@@ -67,7 +79,6 @@ export function Home() {
             <p>Fechado</p>
           </div>
         </div>
-
       </section>
 
       <section className="avaliacoes-section">
@@ -81,8 +92,7 @@ export function Home() {
           {Array.isArray(avaliacao) &&
             avaliacao.map((item) => (
               <AvaliacaoCard key={item.id} avaliacao={item} />
-          ))}
-
+            ))}
         </div>
       </section>
     </main>

@@ -56,3 +56,6 @@
         grid-template-columns: 1fr;
     }
 }
+.cart-page h2 {
+    color: var(--textOne);
+}

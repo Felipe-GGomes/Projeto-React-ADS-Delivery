@@ -283,3 +283,13 @@
         justify-content: center;
     }
 }
+
+.promocoes {
+    background: #fff3ec;
+    border-radius: 16px;
+    margin: 24px 16px;
+}
+
+.promocoes h1 {
+    color: var(--textTwo);
+}
