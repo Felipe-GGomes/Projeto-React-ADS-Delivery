@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { NOMES_PAGAMENTO } from '../../utils/pagamento';
 import './Footer.css'
 
 export function Footer() {
@@ -19,6 +20,15 @@ export function Footer() {
                 <p>(46) 99999-9999</p>
                 <p>Pato Branco, PR</p>
                 <p>Todos os dias, das 11h às 23h</p>
+            </div>
+
+            <div className="footer-payment">
+                <h4>Formas de Pagamento</h4>
+                <ul>
+                    {Object.values(NOMES_PAGAMENTO).map((nome) => (
+                        <li key={nome}>{nome}</li>
+                    ))}
+                </ul>
             </div>
 
             <p className="footer-copy">© 2026 Delivery Artesanal. Todos os direitos reservados.</p>

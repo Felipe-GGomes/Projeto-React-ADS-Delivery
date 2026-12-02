@@ -133,3 +133,24 @@
 .radio {
     color: var(--textOne);
 }
+
+.saldo-orcamento {
+    font-weight: bold;
+    margin: 0;
+}
+
+.saldo-positivo {
+    color: #2e7d32;
+}
+
+.saldo-zero {
+    color: #e67e22;
+}
+
+.saldo-negativo {
+    color: #c0392b;
+}
+
+.span {
+    color: var(--textOne);
+}

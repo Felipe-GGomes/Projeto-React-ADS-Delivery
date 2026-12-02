@@ -1,6 +1,6 @@
 .cart-item {
     display: grid;
-    grid-template-columns: 80px 1fr auto;
+    grid-template-columns: auto 80px 1fr auto;
     gap: 16px;
     align-items: center;
     padding: 16px;
@@ -8,6 +8,17 @@
     background: #fff;
     border-radius: 12px;
     list-style: none;
+}
+
+.cart-item-check {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    justify-self: center;
+}
+
+.cart-item-desmarcado {
+    opacity: 0.45;
 }
 
 .cart-item-img {
@@ -63,7 +74,7 @@
 
 @media (max-width: 480px) {
     .cart-item {
-        grid-template-columns: 60px 1fr;
+        grid-template-columns: auto 60px 1fr;
     }
 
     .cart-item-img {

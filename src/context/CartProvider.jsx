@@ -22,12 +22,22 @@ export function CartProvider({ children }) {
                 );
             }
 
-            return [...atual, item]
+            return [...atual, { ...item, selecionado: true }]
         });
     };
 
     const remover = (linhaId) => {
         setCarrinho((atual) => atual.filter((linha) => linha.linhaId !== linhaId));
+    };
+
+    const alternarSelecao = (linhaId) => {
+        setCarrinho((atual) =>
+            atual.map((linha) =>
+                linha.linhaId === linhaId
+                    ? { ...linha, selecionado: !(linha.selecionado ?? true) }
+                    : linha
+            )
+        );
     };
 
     const alterarQuantidade = (linhaId, quantidade) => {
@@ -47,12 +57,14 @@ export function CartProvider({ children }) {
         setCarrinho([]);
     };
 
-    const total = carrinho.reduce(
+    const linhasSelecionadas = carrinho.filter((linha) => linha.selecionado ?? true);
+
+    const total = linhasSelecionadas.reduce(
         (soma, linha) => soma + linha.precoUnitario * linha.quantidade,
         0
     );
 
-    const quantidadeTotal = carrinho.reduce(
+    const quantidadeTotal = linhasSelecionadas.reduce(
         (soma, linha) => soma + linha.quantidade,
         0
     );
@@ -63,6 +75,7 @@ export function CartProvider({ children }) {
                 carrinho,
                 adicionar,
                 remover,
+                alternarSelecao,
                 alterarQuantidade,
                 limpar,
                 total,

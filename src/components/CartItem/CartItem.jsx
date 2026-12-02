@@ -3,10 +3,19 @@ import { formatCurrency } from '../../utils/formatCurrency';
 import './CartItem.css';
 
 export function CartItem({ linha }) {
-    const { alterarQuantidade, remover } = useCart();
+    const { alterarQuantidade, remover, alternarSelecao } = useCart();
+    const selecionado = linha.selecionado ?? true;
 
     return (
-        <li className="cart-item">
+        <li className={`cart-item ${selecionado ? "" : "cart-item-desmarcado"}`}>
+            <input
+                type="checkbox"
+                className="cart-item-check"
+                checked={selecionado}
+                aria-label={`Incluir ${linha.nome} no pedido`}
+                onChange={() => alternarSelecao(linha.linhaId)}
+            />
+
             <img
                 className="cart-item-img"
                 src={linha.imagem || "https://placehold.co/80x80?text=Prato"}

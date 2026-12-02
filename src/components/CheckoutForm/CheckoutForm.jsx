@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { useCart } from "../../hooks/useCart";
 import { formatCurrency } from "../../utils/formatCurrency";
@@ -19,6 +19,22 @@ const PAGAMENTOS = [
     { valor: "Dinheiro", texto: "Dinheiro em Espécie" },
 ];
 
+const CHAVE_ORCAMENTO = "orcamento";
+
+function loadOrcamento() {
+    try {
+        return localStorage.getItem(CHAVE_ORCAMENTO) ?? "";
+    } catch {
+        return "";
+    }
+}
+
+function corSaldoOrcamento(saldo) {
+    if (saldo > 0) return "saldo-positivo";
+    if (saldo === 0) return "saldo-zero";
+    return "saldo-negativo";
+}
+
 function Campo({ label, name, type = "text", value, onChange, erro }) {
     return (
         <div className="campo">
@@ -33,11 +49,27 @@ export function CheckoutForm() {
     const { carrinho, total, tipoEntrega, setTipoEntrega, limpar } = useCart();
     const [dados, setDados] = useState(DADOS_INICIAIS);
     const [erros, setErros] = useState({});
+    const [orcamento, setOrcamento] = useState(loadOrcamento);
     const navigate = useNavigate();
+
+    useEffect(() => {
+        try {
+            if (orcamento) {
+                localStorage.setItem(CHAVE_ORCAMENTO, orcamento);
+            } else {
+                localStorage.removeItem(CHAVE_ORCAMENTO);
+            }
+        } catch {
+            <span className="span">Erro ao salvar no armazenamento local</span>
+        }
+    }, [orcamento]);
 
     const taxa = tipoEntrega === "Entrega" ? TAXA_ENTREGA : 0;
     const totalFinal = total + taxa;
     const abaixoDoMinimo = total < PEDIDO_MINIMO;
+    const orcamentoNumero = Number(orcamento) || 0;
+    const saldoOrcamento = orcamentoNumero - total;
+    const acimaDoOrcamento = orcamentoNumero > 0 && saldoOrcamento < 0;
 
     const handleChange = (e) => {
         const { name, value } = e.target;
@@ -46,6 +78,8 @@ export function CheckoutForm() {
 
     const handleSubmit = (e) => {
         e.preventDefault();
+        if (acimaDoOrcamento) return;
+
         const novosErros = validarCheckout(dados, tipoEntrega, totalFinal);
         setErros(novosErros);
         if (Object.keys(novosErros).length > 0 || abaixoDoMinimo) return;
@@ -135,13 +169,28 @@ export function CheckoutForm() {
             </fieldset>
 
             <div className="checkout-resumo">
+                <Campo
+                    label="Seu orçamento (opcional)"
+                    name="orcamento"
+                    type="number"
+                    value={orcamento}
+                    onChange={(e) => setOrcamento(e.target.value)}
+                    erro={acimaDoOrcamento ? `Total acima do orçamento de ${formatCurrency(orcamentoNumero)}.` : undefined}
+                />
+
+                {orcamentoNumero > 0 && (
+                    <p className={`saldo-orcamento ${corSaldoOrcamento(saldoOrcamento)}`}>
+                        Saldo do orçamento: {formatCurrency(saldoOrcamento)}
+                    </p>
+                )}
+
                 <p><span>Subtotal dos itens</span><span>{formatCurrency(total)}</span></p>
                 <p><span>Taxa de Entrega</span><span>{taxa ? formatCurrency(taxa) : "Grátis"}</span></p>
                 <p className="checkout-total"><span>TOTAL A PAGAR</span><span>{formatCurrency(totalFinal)}</span></p>
                 {abaixoDoMinimo && (
                     <span className="erro">Pedido mínimo de {formatCurrency(PEDIDO_MINIMO)} em itens.</span>
                 )}
-                <button type="submit" className="checkout-btn" disabled={abaixoDoMinimo}>
+                <button type="submit" className="checkout-btn" disabled={abaixoDoMinimo || acimaDoOrcamento}>
                     Confirmar pedido
                 </button>
             </div>

@@ -23,6 +23,19 @@
     text-decoration: none;
 }
 
+.footer-payment h4{
+    margin: 0 0 10px 0;
+}
+
+.footer-payment ul{
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
 .footer-copy{
     width: 100%;
     text-align: center;
