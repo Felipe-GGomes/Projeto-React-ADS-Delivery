@@ -2,13 +2,36 @@ import { useState, useEffect } from "react";
 import { loadCarrinho, saveCarrinho } from "../services/carrinhoService";
 import { CartContext } from "./CartContext";
 
+const CHAVE_ORCAMENTO = "orcamento";
+
+function loadOrcamento() {
+    try {
+        return localStorage.getItem(CHAVE_ORCAMENTO) ?? "";
+    } catch {
+        return "";
+    }
+}
+
 export function CartProvider({ children }) {
     const [carrinho, setCarrinho] = useState(() => loadCarrinho());
     const [tipoEntrega, setTipoEntrega] = useState("Entrega");
+    const [orcamento, setOrcamento] = useState(loadOrcamento);
 
     useEffect(() => {
         saveCarrinho(carrinho);
     }, [carrinho]);
+
+    useEffect(() => {
+        try {
+            if (orcamento) {
+                localStorage.setItem(CHAVE_ORCAMENTO, orcamento);
+            } else {
+                localStorage.removeItem(CHAVE_ORCAMENTO);
+            }
+        } catch {
+            // localStorage indisponível (ex.: modo privado) — segue sem persistir
+        }
+    }, [orcamento]);
 
     const adicionar = (item) => {
         setCarrinho((atual) => {
@@ -22,7 +45,7 @@ export function CartProvider({ children }) {
                 );
             }
 
-            return [...atual, {...item, selecionado: true }]
+            return [...atual, { ...item, selecionado: true }]
         });
     };
 
@@ -57,6 +80,10 @@ export function CartProvider({ children }) {
         setCarrinho([]);
     };
 
+    const removerSelecionados = () => {
+        setCarrinho((atual) => atual.filter((linha) => !(linha.selecionado ?? true)));
+    };
+
     const linhasSelecionadas = carrinho.filter((linha) => linha.selecionado ?? true);
 
     const total = linhasSelecionadas.reduce(
@@ -78,10 +105,14 @@ export function CartProvider({ children }) {
                 alternarSelecao,
                 alterarQuantidade,
                 limpar,
+                removerSelecionados,
+                linhasSelecionadas,
                 total,
                 quantidadeTotal,
                 tipoEntrega,
                 setTipoEntrega,
+                orcamento,
+                setOrcamento,
             }}
         >
             {children}

@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useCart } from "../../hooks/useCart";
 import { formatCurrency } from "../../utils/formatCurrency";
@@ -19,16 +19,6 @@ const PAGAMENTOS = [
     { valor: "Dinheiro", texto: "Dinheiro em Espécie" },
 ];
 
-const CHAVE_ORCAMENTO = "orcamento";
-
-function loadOrcamento() {
-    try {
-        return localStorage.getItem(CHAVE_ORCAMENTO) ?? "";
-    } catch {
-        return "";
-    }
-}
-
 function corSaldoOrcamento(saldo) {
     if (saldo > 0) return "saldo-positivo";
     if (saldo === 0) return "saldo-zero";
@@ -46,29 +36,19 @@ function Campo({ label, name, type = "text", value, onChange, erro }) {
 }
 
 export function CheckoutForm() {
-    const { carrinho, total, tipoEntrega, setTipoEntrega, limpar } = useCart();
+    const {
+        linhasSelecionadas, total, tipoEntrega, setTipoEntrega, removerSelecionados,
+        orcamento, setOrcamento,
+    } = useCart();
     const [dados, setDados] = useState(DADOS_INICIAIS);
     const [erros, setErros] = useState({});
-    const [orcamento, setOrcamento] = useState(loadOrcamento);
     const navigate = useNavigate();
-
-    useEffect(() => {
-        try {
-            if (orcamento) {
-                localStorage.setItem(CHAVE_ORCAMENTO, orcamento);
-            } else {
-                localStorage.removeItem(CHAVE_ORCAMENTO);
-            }
-        } catch {
-            <span className="span">Erro ao salvar no armazenamento local</span>
-        }
-    }, [orcamento]);
 
     const taxa = tipoEntrega === "Entrega" ? TAXA_ENTREGA : 0;
     const totalFinal = total + taxa;
     const abaixoDoMinimo = total < PEDIDO_MINIMO;
     const orcamentoNumero = Number(orcamento) || 0;
-    const saldoOrcamento = orcamentoNumero - total;
+    const saldoOrcamento = orcamentoNumero - totalFinal;
     const acimaDoOrcamento = orcamentoNumero > 0 && saldoOrcamento < 0;
 
     const handleChange = (e) => {
@@ -87,7 +67,7 @@ export function CheckoutForm() {
         const pedido = {
             numero: Date.now(),
             data: new Date().toISOString(),
-            itens: carrinho,
+            itens: linhasSelecionadas,
             tipo: tipoEntrega,
             cliente: { nome: dados.nome, email: dados.email, telefone: dados.telefone },
             endereco: tipoEntrega === "Entrega"
@@ -101,7 +81,7 @@ export function CheckoutForm() {
 
         salvarPedido(pedido);
         navigate(`/resumo/${pedido.numero}`)
-        limpar();
+        removerSelecionados();
     };
 
     return (
