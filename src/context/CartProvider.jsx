@@ -22,7 +22,7 @@ export function CartProvider({ children }) {
                 );
             }
 
-            return [...atual, { ...item, selecionado: true }]
+            return [...atual, {...item, selecionado: true }]
         });
     };
 
